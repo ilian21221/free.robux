@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educatieve Roblox Login Demo</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .login-box {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 300px;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: #28a745;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #218838;
+    }
+    .warning {
+        color: red;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Roblox Login Demo</h2>
+    <input type="text" placeholder="Username" id="username"><br>
+    <input type="password" placeholder="Password" id="password"><br>
+    <button onclick="checkLogin()">Claim</button>
+    <div class="warning" id="warning"></div>
+</div>
+
+<script>
+function checkLogin() {
+    // Haal de waarden op (voor demo, NIET opslaan)
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    // Toon waarschuwing
+    const warningBox = document.getElementById('warning');
+    warningBox.innerHTML = `
+        ⚠ Geef nooit je echte Roblox-wachtwoord aan onbekende sites! <br>
+        Je hebt ingevuld: <br>
+        Username: ${username} <br>
+        Password: ${'*'.repeat(password.length)}
+    `;
+}
+</script>
+
+</body>
+</html>
